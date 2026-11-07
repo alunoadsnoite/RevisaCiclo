@@ -101,6 +101,11 @@
     <string name="revisions_pretend">Revisions you intend to complete per day.</string>
     <string name="meta_value">%d reviews</string>
     <string name="version">Version %s</string>
+    <string name="offline_note">Offline spaced-repetition app. Your data stays on your device.</string>
+    <string name="developer">Developer: %s</string>
+    <string name="developer_contact">Contact: %s</string>
+    <string name="developer_name">Valdenor Tavares</string>
+    <string name="developer_email">valdenorsa@proton.me</string>
     <string name="theme_claro">Clear</string>
     <string name="theme_escuro">Dark</string>
     <string name="theme_automatico">Automatic</string>

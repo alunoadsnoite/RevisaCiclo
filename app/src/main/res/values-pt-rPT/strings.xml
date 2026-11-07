@@ -102,6 +102,10 @@
     <string name="meta_value">%d revisões</string>
     <string name="offline_note">Aplicativo offline de revisão espaçada. Seus dados ficam apenas no dispositivo.</string>
     <string name="version">Versão %s</string>
+    <string name="developer">Desenvolvedor: %s</string>
+    <string name="developer_contact">Contato: %s</string>
+    <string name="developer_name">Valdenor Tavares</string>
+    <string name="developer_email">valdenorsa@proton.me</string>
     <string name="theme_claro">Claro</string>
     <string name="theme_escuro">Escuro</string>
     <string name="theme_automatico">Automático</string>

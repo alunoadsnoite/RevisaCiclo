@@ -7,6 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -586,6 +588,21 @@ private fun SecaoSobre(versao: String) {
                 text = getString(R.string.offline_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            val enderecoEmail = getString(R.string.developer_email)
+            val abridorDeLinks = LocalUriHandler.current
+            Text(
+                text = getString(R.string.developer, getString(R.string.developer_name)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = getString(R.string.developer_contact, enderecoEmail),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clickable {
+                    abridorDeLinks.openUri("mailto:$enderecoEmail")
+                },
             )
         }
     }
