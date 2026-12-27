@@ -16,13 +16,13 @@ O aplicativo já conta com o motor de revisão espaçada por ciclos, cadastro de
 disciplinas, cadastro de assuntos com data de estudo, a conclusão/avaliação das
 revisões pendentes, a **roda circular de estágios**, a **sessão de revisão** em
 sequência, a aba de **estatísticas** e **projetos de estudo** independentes. Também
-oferece **backup completo** (`.revisaciclo`), **exportação JSON** portátil e
+oferece **backup completo** (`.revisaciclo`), **exportação JSON** portátil, **exportação CSV** para planilhas e
 **restauração segura** com recuperação de falhas. Não há dados de demonstração: o
 usuário começa com a base vazia e cria o próprio conteúdo.
 
-A interface está disponível em **português do Brasil, inglês e espanhol**. No
-Android 13 ou superior, a escolha fica nas configurações de idioma do
-RevisaCiclo no sistema. Em versões anteriores, o app usa o idioma do aparelho.
+A interface está disponível em **português do Brasil, inglês, espanhol e francês**.
+A escolha fica em Configurações → Idioma (no Android 13 ou superior, também nas
+configurações de idioma do sistema). Por padrão, o app usa o idioma do aparelho.
 A troca de idioma preserva os dados de estudo e as revisões agendadas.
 
 ## Stack
@@ -193,7 +193,8 @@ se a gravação falhar, o item permanece na fila e a tentativa pode ser repetida
 Em **Configurações → Backup e dados**:
 
 - **Exportar** gera um **backup completo** (`.revisaciclo`) restaurável pelo
-  aplicativo ou um **JSON portátil** para uso em outras ferramentas.
+  aplicativo, um **JSON portátil** para uso em outras ferramentas ou um **CSV**
+  (separado por `;`) para planilhas. O CSV não serve para restaurar.
 - **Restaurar** lê um `.revisaciclo`, valida a integridade (SHA-256) e o conteúdo,
   mostra uma prévia e, após confirmação, **substitui todos os dados** de forma
   atômica, com snapshot de segurança e recuperação automática em caso de

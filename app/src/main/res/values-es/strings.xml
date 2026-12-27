@@ -217,4 +217,10 @@
     <string name="pix_copied">Clave Pix copiada.</string>
     <string name="pix_copy_error">No se pudo copiar la clave Pix.</string>
     <string name="sponsors_error">No se pudo abrir GitHub Sponsors.</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Automático (idioma del dispositivo)</string>
+    <string name="csv_spreadsheet">CSV (hoja de cálculo)</string>
+    <string name="csv_description">CSV (.csv): para abrir en hojas de cálculo. No sirve para restaurar.</string>
+    <string name="csv_exported">Archivo CSV exportado.</string>
+    <string name="csv_export_error">No se pudo exportar el archivo CSV.</string>
 </resources>

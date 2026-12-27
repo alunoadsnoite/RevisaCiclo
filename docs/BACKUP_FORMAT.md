@@ -145,6 +145,21 @@ payload acima.
 }
 ```
 
+## Exportação para planilha (CSV)
+
+Somente saída: **não serve para restaurar** e não inclui preferências, cores nem
+datas de criação. UTF-8 com BOM, separador `;`, linhas CRLF, datas `AAAA-MM-DD`
+e cabeçalhos em inglês. Há uma linha por revisão; projetos, disciplinas e
+assuntos sem itens filhos também aparecem.
+
+Colunas: `project`, `project_archived`, `discipline`, `topic`, `description`,
+`study_date`, `topic_status`, `topic_cycle`, `next_review`,
+`review_scheduled_for`, `review_completed_on`, `review_status`,
+`review_interval_days`, `review_cycle`, `review_rating`.
+
+Textos que começam com `=`, `+`, `-` ou `@` recebem um apóstrofo, para a
+planilha não os tratar como fórmula.
+
 ## Validação na restauração
 
 Antes de substituir qualquer dado, o aplicativo verifica, nesta ordem:

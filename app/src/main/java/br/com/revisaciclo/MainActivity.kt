@@ -1,5 +1,6 @@
 package br.com.revisaciclo
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -15,11 +16,16 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.revisaciclo.domain.model.Preferencias
 import br.com.revisaciclo.navigation.RevisaCicloNavHost
+import br.com.revisaciclo.ui.common.IdiomaApp
 import br.com.revisaciclo.ui.theme.RevisaCicloTheme
 
 class MainActivity : ComponentActivity() {
 
     private var destinoPendente by mutableStateOf<String?>(null)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(IdiomaApp.aplicar(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

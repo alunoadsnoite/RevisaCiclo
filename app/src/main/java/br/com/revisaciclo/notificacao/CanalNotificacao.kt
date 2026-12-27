@@ -4,6 +4,7 @@ import br.com.revisaciclo.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import br.com.revisaciclo.ui.common.IdiomaApp
 
 /**
  * Canal de notificação do Android (obrigatório a partir do Android 8, que é o
@@ -15,12 +16,13 @@ object CanalNotificacao {
 
     fun criar(context: Context) {
         val gerenciador = context.getSystemService(NotificationManager::class.java) ?: return
+        val localizado = IdiomaApp.aplicar(context)
         val canal = NotificationChannel(
             ID,
-            context.getString(R.string.review_notification_channel),
+            localizado.getString(R.string.review_notification_channel),
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply {
-            description = context.getString(R.string.review_notification_description)
+            description = localizado.getString(R.string.review_notification_description)
         }
         gerenciador.createNotificationChannel(canal)
     }

@@ -217,4 +217,10 @@
     <string name="pix_copied">Pix key copied.</string>
     <string name="pix_copy_error">Could not copy the Pix key.</string>
     <string name="sponsors_error">Could not open GitHub Sponsors.</string>
+    <string name="language">Language</string>
+    <string name="language_system">Automatic (device language)</string>
+    <string name="csv_spreadsheet">CSV (spreadsheet)</string>
+    <string name="csv_description">CSV (.csv): opens in spreadsheets. It cannot be used to restore.</string>
+    <string name="csv_exported">CSV file exported.</string>
+    <string name="csv_export_error">Could not export the CSV file.</string>
 </resources>
