@@ -1,0 +1,1 @@
+Exportación en CSV para hojas de cálculo, interfaz en francés y selección de idioma (portugués, inglés, español o francés) en los ajustes.
