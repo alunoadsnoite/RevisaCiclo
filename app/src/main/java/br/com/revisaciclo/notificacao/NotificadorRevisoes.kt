@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import br.com.revisaciclo.MainActivity
 import br.com.revisaciclo.R
 import br.com.revisaciclo.navigation.Destinos
+import br.com.revisaciclo.ui.common.IdiomaApp
 
 /**
  * Publica a notificação de revisões pendentes. Ao tocar, abre o app na aba de
@@ -43,13 +44,15 @@ class NotificadorRevisoes(private val context: Context) {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val texto = context.resources.getQuantityString(
+        val localizado = IdiomaApp.aplicar(context)
+        CanalNotificacao.criar(context) // mantém o nome do canal no idioma atual
+        val texto = localizado.resources.getQuantityString(
             R.plurals.reviews_due_notification, quantidade, quantidade,
         )
 
         val notificacao = NotificationCompat.Builder(context, CanalNotificacao.ID)
             .setSmallIcon(R.drawable.ic_notificacao)
-            .setContentTitle(context.getString(R.string.review_notification_title))
+            .setContentTitle(localizado.getString(R.string.review_notification_title))
             .setContentText(texto)
             .setStyle(NotificationCompat.BigTextStyle().bigText(texto))
             .setContentIntent(pendente)

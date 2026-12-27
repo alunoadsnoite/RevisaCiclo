@@ -1,0 +1,1 @@
+CSV export for spreadsheets, French interface, and a language choice (Portuguese, English, Spanish or French) inside settings.

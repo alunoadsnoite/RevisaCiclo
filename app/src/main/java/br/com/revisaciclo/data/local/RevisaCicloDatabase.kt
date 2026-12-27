@@ -2,6 +2,7 @@ package br.com.revisaciclo.data.local
 
 import android.content.Context
 import br.com.revisaciclo.R
+import br.com.revisaciclo.ui.common.IdiomaApp
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -164,7 +165,7 @@ abstract class RevisaCicloDatabase : RoomDatabase() {
                     INSERT OR IGNORE INTO `projetos_estudo` (`id`, `nome`, `descricao`, `cor`, `criadoEm`, `arquivado`)
                     VALUES ($ID_PROJETO_PADRAO, ?, NULL, $COR_PROJETO_PADRAO, ${System.currentTimeMillis()}, 0)
                     """.trimIndent(),
-                    arrayOf(context.getString(R.string.default_project_name)),
+                    arrayOf(IdiomaApp.aplicar(context).getString(R.string.default_project_name)),
                 )
             }
         }

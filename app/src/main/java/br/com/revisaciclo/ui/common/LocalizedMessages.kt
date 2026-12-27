@@ -8,6 +8,8 @@ private val mensagens = mapOf(
     "Não foi possível salvar o backup." to R.string.message_01,
     "Arquivo JSON exportado." to R.string.message_02,
     "Não foi possível exportar o JSON." to R.string.message_03,
+    "Arquivo CSV exportado." to R.string.csv_exported,
+    "Não foi possível exportar o CSV." to R.string.csv_export_error,
     "Não foi possível preparar o arquivo para compartilhar." to R.string.message_04,
     "Não foi possível salvar a avaliação. Tente novamente." to R.string.message_05,
     "Informe ao menos um intervalo." to R.string.message_06,

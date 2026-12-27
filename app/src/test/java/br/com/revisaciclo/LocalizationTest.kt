@@ -3,6 +3,7 @@ package br.com.revisaciclo
 import android.content.Context
 import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
+import br.com.revisaciclo.ui.common.IdiomaApp
 import br.com.revisaciclo.ui.common.formatarData
 import br.com.revisaciclo.ui.common.localizarMensagem
 import java.time.LocalDate
@@ -47,8 +48,36 @@ class LocalizationTest {
         assertEquals("Tienes 2 repasos para hoy.", texts.getQuantityString(R.plurals.reviews_due_notification, 2, 2))
     }
 
+    @Test fun frenchLabelsMessagesAndReminderCountsAreLocalized() {
+        for (tag in listOf("fr-FR", "fr-CA")) {
+            val texts = resources(tag)
+            assertEquals("Matières", texts.getString(R.string.subjects))
+            assertEquals("Accueil", texts.getString(R.string.home))
+            assertEquals("Mes études", texts.getString(R.string.default_project_name))
+            assertEquals("Données restaurées. Sujets : 2 ; révisions : 3.", texts.localizarMensagem("Dados restaurados: 2 assuntos, 3 revisões."))
+            assertEquals("Fichier CSV exporté.", texts.localizarMensagem("Arquivo CSV exportado."))
+            assertEquals("Vous avez 2 révisions à faire aujourd’hui.", texts.getQuantityString(R.plurals.reviews_due_notification, 2, 2))
+        }
+    }
+
+    @Config(sdk = [30])
+    @Test fun chosenLanguageIsAppliedBeforeAndroid13() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val original = Locale.getDefault()
+        try {
+            assertEquals(IdiomaApp.SISTEMA, IdiomaApp.atual(context))
+            IdiomaApp.definir(context, IdiomaApp.FRANCES)
+            assertEquals(IdiomaApp.FRANCES, IdiomaApp.atual(context))
+            assertEquals("Accueil", IdiomaApp.aplicar(context).getString(R.string.home))
+            IdiomaApp.definir(context, IdiomaApp.SISTEMA)
+            assertEquals(IdiomaApp.SISTEMA, IdiomaApp.atual(context))
+        } finally {
+            Locale.setDefault(original)
+        }
+    }
+
     @Test fun portugueseAndUnsupportedLocaleKeepPortugueseFallback() {
-        for (tag in listOf("pt-BR", "fr-FR")) {
+        for (tag in listOf("pt-BR", "de-DE")) {
             val texts = resources(tag)
             assertEquals("Disciplinas", texts.getString(R.string.subjects))
             assertEquals("Início", texts.getString(R.string.home))

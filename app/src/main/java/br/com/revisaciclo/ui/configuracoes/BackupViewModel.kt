@@ -82,6 +82,21 @@ class BackupViewModel(
         }
     }
 
+    fun exportarCsv(uri: String) {
+        if (_uiState.value.ocupado) return
+        _uiState.update { it.copy(exportando = true, mensagem = null) }
+        viewModelScope.launch {
+            try {
+                servicoBackup.salvarCsv(uri)
+                _uiState.update { it.copy(mensagem = "Arquivo CSV exportado.") }
+            } catch (e: Exception) {
+                _uiState.update { it.copy(mensagem = "Não foi possível exportar o CSV.") }
+            } finally {
+                _uiState.update { it.copy(exportando = false) }
+            }
+        }
+    }
+
     fun compartilharBackup() {
         if (_uiState.value.ocupado) return
         _uiState.update { it.copy(exportando = true, mensagem = null) }

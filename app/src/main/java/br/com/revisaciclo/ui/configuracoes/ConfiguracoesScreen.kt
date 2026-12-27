@@ -22,6 +22,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -70,6 +75,9 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.revisaciclo.domain.backup.BackupFormato
+import br.com.revisaciclo.domain.backup.ExportadorCsv
+import br.com.revisaciclo.ui.common.IdiomaApp
+import java.util.Locale
 import br.com.revisaciclo.domain.backup.ResumoBackup
 import br.com.revisaciclo.domain.model.Preferencias
 import br.com.revisaciclo.domain.model.TemaApp
@@ -110,6 +118,10 @@ fun ConfiguracoesScreen(
     val lancadorSalvarJson = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument(BackupFormato.MIME),
     ) { uri -> uri?.let { backupViewModel.exportarJson(it.toString()) } }
+
+    val lancadorSalvarCsv = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument(ExportadorCsv.MIME),
+    ) { uri -> uri?.let { backupViewModel.exportarCsv(it.toString()) } }
 
     val lancadorAbrirBackup = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -182,6 +194,8 @@ fun ConfiguracoesScreen(
                 onSelecionar = viewModel::definirTema,
             )
 
+            SecaoIdioma()
+
             SecaoIntervalos(
                 intervalos = estado.preferencias.intervalosDias,
                 onEditar = { dialogoIntervalos = true },
@@ -241,6 +255,10 @@ fun ConfiguracoesScreen(
                 dialogoExportar = false
                 lancadorSalvarJson.launch(nomeArquivoJson(backupViewModel.hoje))
             },
+            onCsv = {
+                dialogoExportar = false
+                lancadorSalvarCsv.launch(nomeArquivoCsv(backupViewModel.hoje))
+            },
             onDispensar = { dialogoExportar = false },
         )
     }
@@ -283,6 +301,45 @@ private fun nomeArquivoJson(hoje: LocalDate): String {
         hoje.monthValue,
         hoje.dayOfMonth,
     )
+}
+
+private fun nomeArquivoCsv(hoje: LocalDate): String {
+    return "revisaciclo-export-%04d%02d%02d.csv".format(
+        Locale.ROOT,
+        hoje.year,
+        hoje.monthValue,
+        hoje.dayOfMonth,
+    )
+}
+
+@Composable
+private fun SecaoIdioma() {
+    val textos = recursosLocalizados()
+    val contexto = LocalContext.current
+    val atual = IdiomaApp.atual(contexto)
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.fillMaxWidth().padding(16.dp).selectableGroup()) {
+            Text(text = textos.getString(R.string.language), style = MaterialTheme.typography.titleMedium)
+            Spacer(modifier = Modifier.height(8.dp))
+            IdiomaApp.entries.forEach { idioma ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .selectable(
+                            selected = idioma == atual,
+                            role = Role.RadioButton,
+                            onClick = { if (idioma != atual) IdiomaApp.definir(contexto, idioma) },
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = idioma == atual, onClick = null)
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(text = textos.getString(idioma.rotulo), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -343,6 +400,7 @@ private fun SecaoBackup(
 private fun DialogoExportar(
     onBackup: () -> Unit,
     onJson: () -> Unit,
+    onCsv: () -> Unit,
     onDispensar: () -> Unit,
 ) {
     val textos = recursosLocalizados()
@@ -367,13 +425,20 @@ private fun DialogoExportar(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = textos.getString(R.string.csv_description),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         },
         confirmButton = {
-            TextButton(onClick = onBackup) { Text(text = textos.getString(R.string.full_backup)) }
-        },
-        dismissButton = {
-            TextButton(onClick = onJson) { Text(text = textos.getString(R.string.portable_json)) }
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = onBackup) { Text(text = textos.getString(R.string.full_backup)) }
+                TextButton(onClick = onJson) { Text(text = textos.getString(R.string.portable_json)) }
+                TextButton(onClick = onCsv) { Text(text = textos.getString(R.string.csv_spreadsheet)) }
+            }
         },
     )
 }
